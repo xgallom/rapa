@@ -21,13 +21,10 @@ pub fn build(b: *std.Build) void {
     const run_step = b.step("run", "Run the app");
 
     const run_cmd = b.addRunArtifact(exe);
-    run_step.dependOn(&run_cmd.step);
-
+    run_cmd.addPassthruArgs();
     run_cmd.step.dependOn(b.getInstallStep());
 
-    if (b.args) |args| {
-        run_cmd.addArgs(args);
-    }
+    run_step.dependOn(&run_cmd.step);
 
     const exe_tests = b.addTest(.{
         .root_module = exe.root_module,

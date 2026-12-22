@@ -16,7 +16,7 @@ jobs:
       - name: Install Zig
         uses: mlugg/setup-zig@v2
         with:
-          version: 0.16.0
+          version: 0.17.1
 
       - name: Test
         run: zig build test
@@ -41,11 +41,11 @@ jobs:
       - name: Install Zig
         uses: mlugg/setup-zig@v2
         with:
-          version: 0.16.0
-          cache-key: ${{ matrix.os }}-0.16.0
+          version: 0.17.1
+          cache-key: ${{ matrix.os }}-0.17.1
 
       - name: Build
-        run: zig build -Dtarget=${{ matrix.target }} -Dcpu=${{ matrix.cpu }} -Doptimize=ReleaseFast
+        run: zig build -Dtarget=${{ matrix.target }} -Dcpu=${{ matrix.cpu }} --release=fast
 
       - name: Package SDK Architecture (Unix)
         if: runner.os != 'Windows'
